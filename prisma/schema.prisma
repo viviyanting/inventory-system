@@ -1,0 +1,38 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+// Get a free hosted Postgres database in seconds: `npx create-db`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url = env("DATABASE_URL")
+}
+
+
+model Item {
+  id        String   @id @default(cuid())
+  name      String
+  category  String   // 例如：彩球 / 旗子 / 衣服
+  quantity  Int      @default(0)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
+
+model Cabinet {
+  id    String @id @default(cuid())
+  name  String // 例如：10號櫃
+}
+
+model InventoryLog {
+  id        String   @id @default(cuid())
+  itemId    String
+  change    Int      // +5 / -3 這種
+  note      String?
+
+  createdAt DateTime @default(now())
+}
